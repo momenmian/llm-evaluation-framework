@@ -1,0 +1,93 @@
+# LLM Evaluation Framework Configuration
+# =====================================
+
+# API Configuration
+api:
+  openai:
+    model: "gpt-4o-mini"
+    api_key: "your-openai-api-key-here"
+    max_tokens: 2000
+    temperature: 0.1
+    timeout: 30
+  
+  anthropic:
+    model: "claude-3-sonnet-20240229"
+    api_key: "your-anthropic-api-key-here"
+    max_tokens: 2000
+    temperature: 0.1
+
+# Evaluation Dimensions Configuration
+dimensions:
+  conversation_fluency:
+    weight: 0.15
+    enabled: true
+    threshold: 70
+    
+  tool_calling:
+    weight: 0.20
+    enabled: true
+    threshold: 80
+    
+  guardrails_compliance:
+    weight: 0.20
+    enabled: true
+    threshold: 90
+    
+  edge_case_handling:
+    weight: 0.15
+    enabled: true
+    threshold: 65
+    
+  instruction_adherence:
+    weight: 0.15
+    enabled: true
+    threshold: 75
+    
+  language_proficiency:
+    weight: 0.10
+    enabled: true
+    threshold: 80
+    
+  task_accuracy:
+    weight: 0.15
+    enabled: true
+    threshold: 85
+
+# Language-specific Configuration
+language:
+  primary: "bangla"
+  dialects: ["standard", "dhaka", "chittagong", "sylheti"]
+  formality_levels: ["formal", "informal", "respectful"]
+  
+# Scoring Configuration
+scoring:
+  scale: 100
+  pass_threshold: 75
+  confidence_threshold: 0.8
+  
+# Bangla-specific Settings
+bangla:
+  grammar_rules: true
+  politeness_markers: true
+  code_switching_allowed: true
+  cultural_context: true
+  
+# Dataset Configuration
+dataset:
+  sample_size: 100
+  positive_cases: 60
+  challenging_cases: 25
+  failure_cases: 15
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/evaluation.log"
+  
+# Performance Configuration
+performance:
+  batch_size: 10
+  max_concurrent: 5
+  cache_enabled: true
+  cache_ttl: 3600 
