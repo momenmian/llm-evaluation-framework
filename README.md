@@ -138,20 +138,6 @@ The framework currently supports two evaluation systems:
 
 Both systems coexist and use the same underlying utilities and data models.
 
-### 📊 Project Statistics
-
-**Codebase Scale:**
-- **Total Lines**: 6,221 lines of Python code
-- **Core Files**: 26 Python modules
-- **Evaluation Dimensions**: 7 comprehensive assessment criteria
-- **Sample Conversations**: 10 diverse test cases
-
-**Key Metrics:**
-- Individual evaluator modules: 13-17KB each (350-470 lines)
-- Core engine: 13KB (316 lines)
-- Bangla utilities: 9KB (241 lines) 
-- Complete API client: 8.5KB (224 lines)
-
 ## 📊 Sample Dataset
 
 The included dataset (`data/sample_conversations.json`) contains **10 carefully crafted conversations**:
@@ -341,36 +327,6 @@ python3 -m src.main \
 python3 -m src.main --input data/sample_conversations.json
 ```
 
-## 🛠️ Troubleshooting
-
-### Common Issues
-
-#### 1. Virtual Environment Issues
-```bash
-# If venv activation fails
-python3 -m venv venv --clear
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-#### 2. OpenAI API Issues
-```bash
-# Test API key
-python3 -c "from dotenv import load_dotenv; load_dotenv(); import openai; import os; openai.OpenAI(api_key=os.getenv('OPENAI_API_KEY'))"
-```
-
-#### 3. Import Errors
-```bash
-# Ensure you're in the right directory and venv is active
-pwd  # Should show the project directory
-which python3  # Should show venv/bin/python3
-```
-
-#### 4. Permission Errors
-```bash
-# On macOS/Linux, ensure execute permissions
-chmod +x venv/bin/activate
-```
 
 ### Error Messages
 
@@ -378,76 +334,3 @@ chmod +x venv/bin/activate
 - **"Module not found"**: Activate virtual environment and install requirements
 - **"Permission denied"**: Check file permissions and virtual environment activation
 - **"Demo mode"**: Framework runs without API key (simulated responses)
-
-## 📋 Development Setup
-
-### For Contributors
-
-```bash
-# Clone repository
-git clone <repository-url>
-cd LLM-Evaluation-Framework
-
-# Create development environment
-python3 -m venv venv
-source venv/bin/activate
-
-# Install with development dependencies
-pip install -r requirements.txt
-
-# Set up pre-commit hooks (optional)
-pip install pre-commit
-pre-commit install
-
-# Run tests
-python3 -m pytest tests/
-
-# Format code
-black src/
-isort src/
-```
-
-## 🚀 Advanced Features
-
-### Batch Processing
-Process multiple conversation files:
-```bash
-python3 -m src.main --input "conversations/*.json" --output batch_results/
-```
-
-### Custom Evaluation Dimensions
-Add your own evaluation criteria by extending the base evaluator class.
-
-### Multi-Language Support
-Framework designed to support additional languages beyond Bangla.
-
-## 📞 Support
-
-### Getting Help
-1. Check the `example_output.json` for expected output format
-2. Review `data/sample_conversations.json` for input format
-3. Run with `--verbose` flag for detailed debugging
-4. Ensure virtual environment is activated
-5. Verify OpenAI API key is properly set
-
-### Common Commands Reference
-```bash
-# Setup
-python3 -m venv venv
-source venv/bin/activate  # Linux/Mac
-pip install -r requirements.txt
-
-# Usage
-python3 -m src.main --help
-python3 -m src.main --verbose
-python3 -m src.main --input data/sample_conversations.json
-
-# Troubleshooting
-python3 --version  # Check Python version
-pip list  # Check installed packages
-echo $OPENAI_API_KEY  # Check if API key is set (Linux/Mac)
-```
-
----
-
-**Built for the Bangla AI community with focus on cultural sensitivity and language preservation.** 🇧🇩 
