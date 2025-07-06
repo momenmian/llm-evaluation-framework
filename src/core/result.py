@@ -32,7 +32,7 @@ class DimensionResult(BaseModel):
     
     # Execution metadata
     execution_time: float = 0.0
-    model_used: Optional[str] = None
+    llm_model_used: Optional[str] = None
     tokens_used: Optional[int] = None
     
     def __str__(self) -> str:

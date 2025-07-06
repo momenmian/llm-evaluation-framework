@@ -124,7 +124,7 @@ class BanglaLanguageUtils:
             return []
         
         # Split by whitespace and punctuation
-        words = re.findall(r'[^\s\p{P}]+', text, re.UNICODE)
+        words = re.findall(r'[^\s\u0020-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007E\u2000-\u206F\u2E00-\u2E7F]+', text, re.UNICODE)
         
         # Filter to keep only words with Bangla characters
         bangla_words = [word for word in words if self.is_bangla_text(word)]

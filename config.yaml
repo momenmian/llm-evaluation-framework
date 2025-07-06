@@ -1,0 +1,26 @@
+# Simple LLM Evaluation Configuration
+api:
+  openai_model: "gpt-4o-mini"
+  temperature: 0.1
+  max_tokens: 1500
+
+# Evaluation dimensions and their weights
+dimensions:
+  conversation_fluency: 0.15
+  tool_calling: 0.20
+  guardrails_compliance: 0.20
+  edge_case_handling: 0.15
+  instruction_adherence: 0.15
+  language_proficiency: 0.10
+  task_accuracy: 0.15
+
+# Scoring thresholds
+scoring:
+  pass_threshold: 75
+  excellent_threshold: 85
+  
+# Language settings
+bangla:
+  check_grammar: true
+  check_politeness: true
+  check_formality: true 

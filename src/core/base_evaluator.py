@@ -121,7 +121,7 @@ class BaseEvaluator(ABC):
     
     def _create_result(self, score: float, confidence: float, reasoning: str = None, 
                       evidence: list = None, sub_metrics: Dict[str, float] = None,
-                      tokens_used: int = None, model_used: str = None) -> DimensionResult:
+                      tokens_used: int = None, llm_model_used: str = None) -> DimensionResult:
         """Helper method to create a DimensionResult"""
         threshold = self.get_threshold()
         
@@ -135,7 +135,7 @@ class BaseEvaluator(ABC):
             evidence=evidence or [],
             sub_metrics=sub_metrics or {},
             tokens_used=tokens_used,
-            model_used=model_used
+            llm_model_used=llm_model_used
         )
     
     def __str__(self) -> str:
