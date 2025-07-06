@@ -66,8 +66,8 @@ LLM Judge/
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd LLM-Judge
+git clone https://github.com/momenmian/llm-evaluation-framework.git
+cd llm-evaluation-framework.
 
 # Create virtual environment
 python -m venv venv

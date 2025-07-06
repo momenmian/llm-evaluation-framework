@@ -1,1 +1,4 @@
 LLM-Engineer-Assessment.pdf
+venv/
+.env
+llm_evaluation_framework.egg-info/

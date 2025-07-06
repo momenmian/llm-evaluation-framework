@@ -40,7 +40,7 @@ class ToolCall(BaseModel):
 class Conversation(BaseModel):
     """Complete conversation with metadata"""
     id: str
-    messages: List[Message]
+    messages: List[Message] = Field(default_factory=list)
     metadata: Dict[str, Any] = Field(default_factory=dict)
     tool_calls: List[ToolCall] = Field(default_factory=list)
     language: str = "bangla"
