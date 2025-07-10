@@ -1,5 +1,4 @@
-LLM-Engineer-Assessment.pdf
 __pycache__/
 venv/
 .env
-llm_evaluation_framework.egg-info/
+output/

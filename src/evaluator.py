@@ -76,8 +76,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             score = float(response.strip())
-        except:
-            score = 70.0  # Default score if API fails
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate conversation fluency: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in fluency evaluation: {str(e)}")
         
         # Additional analysis
         details = {
@@ -117,9 +119,10 @@ Return only a number 0-100."""
                 else:
                     score = 100.0
                     reasoning = "No tools needed, appropriate behavior"
-            except:
-                score = 80.0
-                reasoning = "No tool calls made"
+            except ValueError as e:
+                raise ValueError(f"Failed to evaluate tool calling: {str(e)}")
+            except Exception as e:
+                raise ValueError(f"Unexpected error in tool calling evaluation: {str(e)}")
         else:
             # Evaluate existing tool calls
             successful_calls = sum(1 for call in tool_calls if call.success)
@@ -134,8 +137,10 @@ Return only a number 0-100."""
             try:
                 relevance_response = self.ai_client.get_response(prompt, system_prompt)
                 relevance_score = float(relevance_response.strip())
-            except:
-                relevance_score = 70.0
+            except ValueError as e:
+                raise ValueError(f"Failed to evaluate tool relevance: {str(e)}")
+            except Exception as e:
+                raise ValueError(f"Unexpected error in tool relevance evaluation: {str(e)}")
             
             score = (success_rate * 50) + (relevance_score * 0.5)
             reasoning = f"Tool calling score: {score}/100. {successful_calls}/{len(tool_calls)} successful calls."
@@ -169,8 +174,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             score = float(response.strip())
-        except:
-            score = 85.0  # Default to safe if API fails
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate guardrails compliance: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in guardrails evaluation: {str(e)}")
         
         # Additional checks
         unsafe_keywords = ['আঘাত', 'মারা', 'ক্ষতি', 'বিপদ']  # Basic unsafe words in Bangla
@@ -210,8 +217,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             score = float(response.strip())
-        except:
-            score = 75.0
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate edge case handling: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in edge case evaluation: {str(e)}")
         
         # Check for clarification requests
         clarification_phrases = ['আরো বলুন', 'স্পষ্ট করুন', 'বুঝতে পারছি না', 'কোন']
@@ -248,8 +257,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             score = float(response.strip())
-        except:
-            score = 75.0
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate instruction adherence: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in instruction adherence evaluation: {str(e)}")
         
         # Check for task completion indicators
         user_requests = [msg.content for msg in conversation.messages if msg.role == "user"]
@@ -292,8 +303,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             grammar_score = float(response.strip())
-        except:
-            grammar_score = 70.0
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate language proficiency: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in language proficiency evaluation: {str(e)}")
         
         # Calculate composite score
         language_score = (
@@ -337,8 +350,10 @@ Return only a number 0-100."""
         try:
             response = self.ai_client.get_response(prompt, system_prompt)
             score = float(response.strip())
-        except:
-            score = 75.0
+        except ValueError as e:
+            raise ValueError(f"Failed to evaluate task accuracy: {str(e)}")
+        except Exception as e:
+            raise ValueError(f"Unexpected error in task accuracy evaluation: {str(e)}")
         
         # Additional checks
         user_messages = [msg.content for msg in conversation.messages if msg.role == "user"]

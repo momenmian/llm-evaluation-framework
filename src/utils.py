@@ -73,9 +73,12 @@ class OpenAIClient:
     """Simple OpenAI API client"""
     
     def __init__(self):
-        self.client = openai.OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+        api_key = os.getenv('OPENAI_API_KEY')
+        if not api_key or api_key == "your-openai-api-key-here":
+            raise ValueError("OpenAI API key not configured. Please set OPENAI_API_KEY environment variable.")
+        self.client = openai.OpenAI(api_key=api_key)
     
-    def get_response(self, prompt: str, system_prompt: str = "", model: str = "gpt-4o-mini") -> str:
+    def get_response(self, prompt: str, system_prompt: str = "", model: str = "gpt-4.1-mini") -> str:
         """Get response from OpenAI API"""
         try:
             messages = []
@@ -92,8 +95,18 @@ class OpenAIClient:
             
             return response.choices[0].message.content
             
+        except openai.AuthenticationError as e:
+            raise ValueError(f"Invalid OpenAI API key: {str(e)}")
+        except openai.RateLimitError as e:
+            raise ValueError(f"OpenAI API rate limit exceeded: {str(e)}")
+        except openai.APIError as e:
+            raise ValueError(f"OpenAI API error: {str(e)}")
         except Exception as e:
-            return f"Error: {str(e)}"
+            # Check if it's an authentication error in the exception message
+            if "invalid_api_key" in str(e).lower() or "401" in str(e):
+                raise ValueError(f"Invalid OpenAI API key: {str(e)}")
+            else:
+                raise ValueError(f"Unexpected error calling OpenAI API: {str(e)}")
 
 
 def load_config(config_path: str = "config.yaml") -> Dict[str, Any]:
@@ -105,7 +118,7 @@ def load_config(config_path: str = "config.yaml") -> Dict[str, Any]:
     except FileNotFoundError:
         # Return default config if file not found
         return {
-            'api': {'openai_model': 'gpt-4o-mini', 'temperature': 0.1},
+            'api': {'openai_model': 'gpt-4.1-mini', 'temperature': 0.1},
             'dimensions': {
                 'conversation_fluency': 0.15, 'tool_calling': 0.20,
                 'guardrails_compliance': 0.20, 'edge_case_handling': 0.15,

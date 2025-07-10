@@ -52,7 +52,7 @@ class APIClient:
         try:
             # Configuration
             api_key = self.config.get("api", {}).get("openai", {}).get("api_key", os.getenv("OPENAI_API_KEY"))
-            model = model or self.config.get("api", {}).get("openai", {}).get("model", "gpt-4o-mini")
+            model = model or self.config.get("api", {}).get("openai", {}).get("model", "gpt-4.1-mini")
             temperature = temperature or self.config.get("api", {}).get("openai", {}).get("temperature", 0.1)
             max_tokens = max_tokens or self.config.get("api", {}).get("openai", {}).get("max_tokens", 2000)
             
@@ -118,7 +118,7 @@ class APIClient:
             self.logger.error(f"OpenAI API call failed: {str(e)}")
             return APIResponse(
                 content=f"Exception: {str(e)}",
-                model=model or "gpt-4o-mini",
+                model=model or "gpt-4.1-mini",
                 tokens_used=0,
                 response_time=time.time() - start_time,
                 success=False,

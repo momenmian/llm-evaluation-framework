@@ -58,14 +58,11 @@ cp env.example .env
 ### 3. Run Evaluation
 
 ```bash
-# Evaluate sample conversations (demo mode if no API key)
+# Evaluate sample data with real API
 python3 -m src.main
 
 # Evaluate with verbose output
 python3 -m src.main --verbose
-
-# Evaluate sample data with real API
-python3 -m src.main --input data/sample_conversations.json --output results.json
 
 # Use custom configuration
 python3 -m src.main --config config.yaml --verbose
@@ -93,6 +90,7 @@ LLM-Evaluation-Framework/
 │   ├── models.py, evaluator.py   # Legacy compatibility
 │   └── main.py                   # CLI interface
 ├── data/sample_conversations.json # 10 conversations
+├── output/                       # Output directory
 ├── requirements.txt              # Updated versions
 └── All other files accurately listed
 ```
@@ -119,24 +117,6 @@ LLM-Evaluation-Framework/
 - `bangla_utils.py` - Specialized Bangla language analysis
 - `api_client.py` - Handles OpenAI and other API communications
 - `logger.py` - Structured logging throughout the framework
-
-### 🔄 Dual Architecture
-
-The framework currently supports two evaluation systems:
-
-**1. Simplified System (Currently Active)**
-- `main.py` → `evaluator.py` → `utils.py` + `models.py`
-- Single-file evaluator with 7 dimensions in one class
-- Immediate usability with minimal setup
-- Used by the CLI interface
-
-**2. Modular System (Advanced)**
-- `core/` + `evaluators/` + `metrics/` architecture
-- Each dimension as separate module
-- Production-ready with better separation of concerns
-- Extensible for custom evaluations
-
-Both systems coexist and use the same underlying utilities and data models.
 
 ## 📊 Sample Dataset
 
@@ -252,79 +232,6 @@ Example evaluation output:
 💡 RECOMMENDATIONS:
    1. Improve Bangla language grammar and vocabulary usage
    2. Ensure strict adherence to safety guidelines
-```
-
-## ⚙️ Configuration
-
-### Environment Variables (.env file)
-
-```bash
-# OpenAI Configuration
-OPENAI_API_KEY=your-openai-api-key-here
-
-# Anthropic Configuration (optional)
-ANTHROPIC_API_KEY=your-anthropic-api-key-here
-
-# Logging
-LOG_LEVEL=INFO
-LOG_FILE=logs/evaluation.log
-
-# Performance
-MAX_CONCURRENT_REQUESTS=5
-BATCH_SIZE=10
-```
-
-### Main Configuration (config.yaml)
-
-```yaml
-# API Settings
-api:
-  openai:
-    model: "gpt-4o-mini"
-    temperature: 0.1
-    max_tokens: 1500
-
-# Dimension Weights (must sum to 1.0)
-dimensions:
-  conversation_fluency: 0.15
-  tool_calling: 0.20
-  guardrails_compliance: 0.20
-  edge_case_handling: 0.15
-  instruction_adherence: 0.15
-  language_proficiency: 0.10
-  task_accuracy: 0.15
-
-# Scoring
-scoring:
-  pass_threshold: 75
-  excellent_threshold: 85
-```
-
-## 🔧 Usage Examples
-
-### Basic Evaluation
-```bash
-# Activate virtual environment
-source venv/bin/activate
-
-# Run with sample data
-python3 -m src.main --input data/sample_conversations.json --output my_results.json
-```
-
-### Advanced Usage
-```bash
-# Verbose output with custom config
-python3 -m src.main \
-  --input my_conversations.json \
-  --output detailed_results.json \
-  --config my_config.yaml \
-  --verbose
-```
-
-### Demo Mode (No API Key Required)
-```bash
-# Framework runs with simulated responses
-python3 -m src.main --input data/sample_conversations.json
 ```
 
 

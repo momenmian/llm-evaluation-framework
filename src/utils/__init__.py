@@ -63,7 +63,7 @@ class OpenAIClient:
                 print(f"⚠️  OpenAI client initialization failed: {e}. Running in DEMO mode.")
                 self.demo_mode = True
     
-    def get_response(self, prompt: str, system_prompt: str = "", model: str = "gpt-4o-mini") -> str:
+    def get_response(self, prompt: str, system_prompt: str = "", model: str = "gpt-4.1-mini") -> str:
         """Get response from OpenAI API or demo response"""
         if self.demo_mode:
             return self._get_demo_response(prompt, system_prompt)

@@ -6,12 +6,12 @@ A comprehensive evaluation framework designed specifically for assessing
 the performance of Bangla-language conversational agents across multiple
 dimensions including fluency, tool calling, guardrails compliance, and more.
 
-Author: LLM Judge Framework Team
+Author: Abdul Momen Miah
 Version: 1.0.0
 """
 
 __version__ = "1.0.0"
-__author__ = "LLM Judge Framework Team"
+__author__ = "Abdul Momen Miah"
 
 from .core.evaluator import LLMEvaluator
 from .core.conversation import Conversation

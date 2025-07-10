@@ -320,6 +320,12 @@ async def main():
     try:
         evaluator = BanglaLLMEvaluator(args.config)
         print("   ✅ Evaluator initialized successfully")
+    except ValueError as e:
+        print(f"   ❌ Configuration Error: {str(e)}")
+        print("   💡 Please check your API key configuration:")
+        print("      - Set OPENAI_API_KEY environment variable")
+        print("      - Or create a .env file with your API key")
+        sys.exit(1)
     except Exception as e:
         print(f"   ❌ Error initializing evaluator: {str(e)}")
         sys.exit(1)
